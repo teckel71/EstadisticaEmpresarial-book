@@ -869,8 +869,8 @@ Este capítulo, como el anterior, tiene un doble objetivo pedagógico: **identif
 
 Para cada uno de los ocho escenarios siguientes, indica qué **modelo probabilístico continuo** de este capítulo (uniforme, exponencial, normal o log-normal) es el más apropiado, y **justifica** brevemente por qué:
 
-a)  La ARTI asigna al azar una ventana de aterrizaje de 30 minutos a cada carguero. Sea $\xi = $ *"minuto exacto de aterrizaje dentro de la ventana"*.
-b)  El tiempo entre dos averías graves consecutivas en una nave KORRIGAN, sabiendo que las averías ocurren según un proceso de Poisson con tasa 1,2 al año. Sea $\xi = $ *"años hasta la próxima avería"*.
+a)  La ARTI asigna al azar una ventana de aterrizaje de 30 minutos a cada carguero. Sea $\xi =$ *"minuto exacto de aterrizaje dentro de la ventana"*.
+b)  El tiempo entre dos averías graves consecutivas en una nave KORRIGAN, sabiendo que las averías ocurren según un proceso de Poisson con tasa 1,2 al año. Sea $\xi =$ *"años hasta la próxima avería"*.
 c)  El Índice de Rendimiento Energético (IRE) de una nave del astillero SELENE. Es el resultado de sumar muchos factores técnicos independientes.
 d)  Los ingresos anuales de las 300 compañías RStars. La distribución empírica muestra muchas empresas medianas, pocas muy grandes y una cola larga a la derecha.
 e)  Los rendimientos diarios de un ETF muy diversificado del mercado interestelar.
@@ -903,7 +903,7 @@ e)  El identificador de una empresa elegida al azar (por sorteo puro) entre las 
 
 ### Problema 10.4. Exponencial: cálculo directo.
 
-En una nave KORRIGAN concreta, las averías graves se producen conforme a un proceso de Poisson con tasa $q = 1{,}2$ averías por año. Sea $\xi = $ *"tiempo, en años, hasta la próxima avería grave"*.
+En una nave KORRIGAN concreta, las averías graves se producen conforme a un proceso de Poisson con tasa $q = 1{,}2$ averías por año. Sea $\xi =$ *"tiempo, en años, hasta la próxima avería grave"*.
 
 Se pide:
 
@@ -934,7 +934,7 @@ Se pide:
 
 a)  Sea $N = $ *"número de averías graves en el próximo año"*. Identifica la distribución de $N$.
 b)  Calcula $P(N = 0)$ usando la Poisson.
-c)  Sea $\xi = $ *"tiempo hasta la próxima avería"*. Identifica la distribución de $\xi$ (ya lo hiciste en el problema 10.4).
+c)  Sea $\xi =$ *"tiempo hasta la próxima avería"*. Identifica la distribución de $\xi$ (ya lo hiciste en el problema 10.4).
 d)  Calcula $P(\xi > 1\ \text{año})$ usando la exponencial.
 e)  ¿Qué relación observas entre los apartados (b) y (d)? Explica por qué **necesariamente** deben coincidir, en términos del proceso subyacente.
 f)  Con la misma tasa $q = 1{,}2$, calcula la probabilidad de tener exactamente 2 averías en el próximo año (Poisson) y contrasta con: *"el tiempo hasta la segunda avería"*. ¿Qué distribución sigue este último? (No hace falta calcularla, solo identificarla como un caso general).
@@ -1060,7 +1060,7 @@ e)  Un tercer consultor sostiene: *"como los costes son log-normales, en realida
 
 ### Problema 10.17. Aproximación binomial → normal (De Moivre-Laplace).
 
-*Arrakis Freight* despacha $n = 100$ cargueros al día en el pico operativo, cada uno con puntualidad $p = 0{,}40$ en la ruta más congestionada (donde $p$ es sensiblemente menor por sobrecarga del corredor). Sea $\xi = $ *"número de cargueros puntuales de los 100"*.
+*Arrakis Freight* despacha $n = 100$ cargueros al día en el pico operativo, cada uno con puntualidad $p = 0{,}40$ en la ruta más congestionada (donde $p$ es sensiblemente menor por sobrecarga del corredor). Sea $\xi =$ *"número de cargueros puntuales de los 100"*.
 
 Se pide:
 
@@ -1073,7 +1073,7 @@ f)  Explica **por qué** se aplica la corrección de continuidad al aproximar un
 
 ### Problema 10.18. Aproximación Poisson → normal.
 
-Un servidor central de la red galáctica de *Enterprise Logistics* recibe peticiones de conexión a razón de $\lambda = 25$ por minuto (proceso de Poisson). Sea $\xi = $ *"número de peticiones en el próximo minuto"*.
+Un servidor central de la red galáctica de *Enterprise Logistics* recibe peticiones de conexión a razón de $\lambda = 25$ por minuto (proceso de Poisson). Sea $\xi =$ *"número de peticiones en el próximo minuto"*.
 
 Se pide:
 

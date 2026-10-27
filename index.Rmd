@@ -32,6 +32,8 @@ always_allow_html: true
             font-family: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
             font-size: 0.82em; color: #666; line-height: 1.5;"}
 Esta obra está publicada bajo una licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es">Creative Commons Atribución-NoComercial-SinDerivadas 4.0 Internacional (CC BY-NC-ND 4.0)</a>. Véase el capítulo de <a href="#licencia">Licencia</a> al final del libro.
+
+<strong>Versión en PDF</strong> (A4, para descargar e imprimir): <a href="Estadistica-Empresarial.pdf">Estadística Empresarial (PDF)</a>.
 :::
 
 ```{r include=FALSE}

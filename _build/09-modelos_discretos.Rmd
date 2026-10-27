@@ -878,18 +878,18 @@ Este capítulo tiene un objetivo pedagógico distintivo respecto a los anteriore
 
 Para cada uno de los ocho escenarios siguientes, indica qué **modelo probabilístico discreto** de este capítulo (uniforme, Bernoulli, binomial, Poisson, binomial negativa, geométrica o hipergeométrica) es el más apropiado, y **justifica** brevemente por qué:
 
-a)  El astropuerto de Coruscant asigna al azar uno de sus 12 muelles disponibles a un carguero que aterriza. Sea $\xi = $ *"número de muelle asignado"*.
-b)  *Arrakis Freight* despacha esta madrugada 15 cargueros por rutas independientes. Cada carguero llega puntual con probabilidad 0,90. Sea $\xi = $ *"número de cargueros que llegan puntuales"*.
-c)  Un auditor de la ARTI selecciona al azar y sin reemplazamiento 8 compañías de las 50 registradas en un directorio sectorial. De esas 50, 15 tienen fallas contables. Sea $\xi = $ *"número de compañías con fallas contables en la muestra"*.
-d)  Un comercial de *Kaiju Haulage Co.* llama a clientes potenciales. Cada llamada resulta en contrato con probabilidad 0,20, con independencia entre llamadas. Sea $\xi = $ *"número de llamadas fallidas antes del primer contrato"*.
-e)  En el corredor Coruscant-Naboo se avistan cargueros piratas con una tasa media de 2,3 avistamientos por semana. Sea $\xi = $ *"número de avistamientos en una semana"*.
+a)  El astropuerto de Coruscant asigna al azar uno de sus 12 muelles disponibles a un carguero que aterriza. Sea $\xi =$ *"número de muelle asignado"*.
+b)  *Arrakis Freight* despacha esta madrugada 15 cargueros por rutas independientes. Cada carguero llega puntual con probabilidad 0,90. Sea $\xi =$ *"número de cargueros que llegan puntuales"*.
+c)  Un auditor de la ARTI selecciona al azar y sin reemplazamiento 8 compañías de las 50 registradas en un directorio sectorial. De esas 50, 15 tienen fallas contables. Sea $\xi =$ *"número de compañías con fallas contables en la muestra"*.
+d)  Un comercial de *Kaiju Haulage Co.* llama a clientes potenciales. Cada llamada resulta en contrato con probabilidad 0,20, con independencia entre llamadas. Sea $\xi =$ *"número de llamadas fallidas antes del primer contrato"*.
+e)  En el corredor Coruscant-Naboo se avistan cargueros piratas con una tasa media de 2,3 avistamientos por semana. Sea $\xi =$ *"número de avistamientos en una semana"*.
 f)  Un carguero de *Arrakis Freight* sale esta madrugada. Sea $\xi = 1$ si llega puntual y $\xi = 0$ si no.
-g)  Un vendedor necesita cerrar 5 contratos. Cada llamada resulta en contrato con probabilidad 0,30. Sea $\xi = $ *"número de llamadas fallidas antes del quinto contrato"*.
-h)  En una fábrica se producen tornillos con probabilidad de defecto muy baja (0,001). En un lote de 3000 tornillos, sea $\xi = $ *"número de tornillos defectuosos"*.
+g)  Un vendedor necesita cerrar 5 contratos. Cada llamada resulta en contrato con probabilidad 0,30. Sea $\xi =$ *"número de llamadas fallidas antes del quinto contrato"*.
+h)  En una fábrica se producen tornillos con probabilidad de defecto muy baja (0,001). En un lote de 3000 tornillos, sea $\xi =$ *"número de tornillos defectuosos"*.
 
 ### Problema 9.2. Uniforme discreta.
 
-El astropuerto de Coruscant tiene 12 muelles operativos, numerados de 1 a 12. Un carguero que aterriza recibe la asignación aleatoria de uno de ellos, con equiprobabilidad. Sea $\xi = $ *"número de muelle asignado"*.
+El astropuerto de Coruscant tiene 12 muelles operativos, numerados de 1 a 12. Un carguero que aterriza recibe la asignación aleatoria de uno de ellos, con equiprobabilidad. Sea $\xi =$ *"número de muelle asignado"*.
 
 Se pide:
 
@@ -912,7 +912,7 @@ d)  Explica por qué la varianza vale 0,09 en este caso concreto. ¿En qué valo
 
 ### Problema 9.4. Binomial: cálculo directo.
 
-*Arrakis Freight* despacha esta madrugada 15 cargueros por rutas independientes hacia distintos destinos galácticos. Cada carguero llega puntual con probabilidad $p = 0{,}85$. Sea $\xi = $ *"número de cargueros que llegan puntuales de los 15 despachados"*.
+*Arrakis Freight* despacha esta madrugada 15 cargueros por rutas independientes hacia distintos destinos galácticos. Cada carguero llega puntual con probabilidad $p = 0{,}85$. Sea $\xi =$ *"número de cargueros que llegan puntuales de los 15 despachados"*.
 
 Se pide:
 
@@ -927,8 +927,8 @@ f)  El operador de guardia recibe un mensaje diciendo que "esta noche todo va bi
 
 *Kaiju Haulage Co.* debe elegir entre dos rutas alternativas para su próxima campaña logística. Los ingenieros han modelado el comportamiento de cada ruta como una binomial:
 
--   **Ruta A** (Vía Láctea interior): 20 despachos, cada uno con probabilidad $p_A = 0{,}95$ de llegar puntual. Sea $\xi_A = $ *"número de puntuales en A"*.
--   **Ruta B** (Andrómeda-Klendathu): 50 despachos, cada uno con probabilidad $p_B = 0{,}80$ de llegar puntual. Sea $\xi_B = $ *"número de puntuales en B"*.
+-   **Ruta A** (Vía Láctea interior): 20 despachos, cada uno con probabilidad $p_A = 0{,}95$ de llegar puntual. Sea $\xi_A =$ *"número de puntuales en A"*.
+-   **Ruta B** (Andrómeda-Klendathu): 50 despachos, cada uno con probabilidad $p_B = 0{,}80$ de llegar puntual. Sea $\xi_B =$ *"número de puntuales en B"*.
 
 Cada retraso genera una penalización de 500 PAVOs. Se pide:
 
@@ -961,7 +961,7 @@ d)  ¿Qué principio general del capítulo se está ilustrando con este ejercici
 -   **Delegación Norte:** despacha 12 cargueros con puntualidad $p = 0{,}88$.
 -   **Delegación Sur:** despacha 18 cargueros con la misma puntualidad $p = 0{,}88$.
 
-Sea $\xi_N = $ *"puntuales en Norte"* y $\xi_S = $ *"puntuales en Sur"*, y sea $\xi = \xi_N + \xi_S = $ *"puntuales agregados de la compañía"*.
+Sea $\xi_N =$ *"puntuales en Norte"* y $\xi_S =$ *"puntuales en Sur"*, y sea $\xi = \xi_N + \xi_S =$ *"puntuales agregados de la compañía"*.
 
 Se pide:
 
@@ -972,7 +972,7 @@ d)  ¿Qué habría que asumir además para que la propiedad reproductiva se pudi
 
 ### Problema 9.8. Poisson: llegada de clientes.
 
-La ventanilla de operaciones interestelares de una sucursal bancaria del *Consorcio Financiero de Coruscant* recibe, en promedio, $\lambda = 4$ clientes por hora, con un patrón de llegadas ajustado a un proceso de Poisson. Sea $\xi = $ *"número de clientes que llegan en una hora concreta"*.
+La ventanilla de operaciones interestelares de una sucursal bancaria del *Consorcio Financiero de Coruscant* recibe, en promedio, $\lambda = 4$ clientes por hora, con un patrón de llegadas ajustado a un proceso de Poisson. Sea $\xi =$ *"número de clientes que llegan en una hora concreta"*.
 
 Se pide:
 
@@ -994,7 +994,7 @@ e)  ¿Bajo qué condición del proceso subyacente es lícito "escalar" el parám
 
 ### Problema 9.10. Poisson como aproximación de binomial.
 
-Una empresa de logística galáctica envía 500 paquetes al día. La probabilidad de que un paquete concreto sufra un daño en tránsito es $p = 0{,}01$, con independencia entre paquetes. Sea $\xi = $ *"número de paquetes dañados en un día"*.
+Una empresa de logística galáctica envía 500 paquetes al día. La probabilidad de que un paquete concreto sufra un daño en tránsito es $p = 0{,}01$, con independencia entre paquetes. Sea $\xi =$ *"número de paquetes dañados en un día"*.
 
 Se pide:
 
@@ -1039,7 +1039,7 @@ e)  ¿En qué tipo de datos económicos cabe esperar sobredispersión como norma
 
 ### Problema 9.13. Binomial negativa: fracasos antes del $r$-ésimo éxito.
 
-Un vendedor de *Hyperdrive Express* debe cerrar **5 contratos** de flete intergaláctico este mes. Cada llamada comercial se resuelve, con independencia, en contrato con probabilidad $p = 0{,}30$. Sea $\xi = $ *"número de llamadas fallidas antes de conseguir el quinto contrato"*.
+Un vendedor de *Hyperdrive Express* debe cerrar **5 contratos** de flete intergaláctico este mes. Cada llamada comercial se resuelve, con independencia, en contrato con probabilidad $p = 0{,}30$. Sea $\xi =$ *"número de llamadas fallidas antes de conseguir el quinto contrato"*.
 
 Se pide:
 
@@ -1051,7 +1051,7 @@ e)  ¿Por qué la varianza es tan grande comparada con la media en este modelo? 
 
 ### Problema 9.14. Geométrica: primer éxito.
 
-El piloto aspirante *Rey Solo* se examina de aterrizaje sobre la plataforma flotante del complejo Fhloston Paradise. Cada intento tiene probabilidad $p = 0{,}70$ de resultar en aterrizaje válido, con independencia entre intentos. Sea $\xi = $ *"número de intentos fallidos antes del primer aterrizaje válido"*.
+El piloto aspirante *Rey Solo* se examina de aterrizaje sobre la plataforma flotante del complejo Fhloston Paradise. Cada intento tiene probabilidad $p = 0{,}70$ de resultar en aterrizaje válido, con independencia entre intentos. Sea $\xi =$ *"número de intentos fallidos antes del primer aterrizaje válido"*.
 
 Se pide:
 
@@ -1080,7 +1080,7 @@ e)  ¿Qué habría dado la Poisson $\mathrm{Po}(2{,}5)$ para la misma probabilid
 
 ### Problema 9.16. Hipergeométrica: auditoría sin reemplazamiento.
 
-La *Comisión Interestelar de Transporte* audita al azar y **sin reemplazamiento** una muestra de 8 compañías de un directorio de 50. De las 50 compañías del directorio, 15 tienen fallas contables detectables por la auditoría. Sea $\xi = $ *"número de compañías con fallas contables en la muestra auditada"*.
+La *Comisión Interestelar de Transporte* audita al azar y **sin reemplazamiento** una muestra de 8 compañías de un directorio de 50. De las 50 compañías del directorio, 15 tienen fallas contables detectables por la auditoría. Sea $\xi =$ *"número de compañías con fallas contables en la muestra auditada"*.
 
 Se pide:
 
@@ -1113,7 +1113,7 @@ d)  Un algoritmo de compresión tiene probabilidad 0,08 de fallar en cada archiv
 
 ### Problema 9.19. Puente: la binomial se acerca a la normal.
 
-Retomamos *Arrakis Freight*, pero ahora despacha **200 cargueros** en un día festivo galáctico, cada uno con puntualidad $p = 0{,}85$ e independientes entre sí. Sea $\xi = $ *"número de puntuales de los 200"*.
+Retomamos *Arrakis Freight*, pero ahora despacha **200 cargueros** en un día festivo galáctico, cada uno con puntualidad $p = 0{,}85$ e independientes entre sí. Sea $\xi =$ *"número de puntuales de los 200"*.
 
 Se pide:
 

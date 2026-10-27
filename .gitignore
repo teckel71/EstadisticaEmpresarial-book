@@ -18,3 +18,18 @@ _main.log
 
 # RStudio Connect / shinyapps.io
 rsconnect/
+
+# Excepciones: ficheros .tex que SÍ forman parte del libro (versión PDF)
+!preamble.tex
+!pdf/*.tex
+
+# Carpetas temporales de compilación (render.R las borra y recrea)
+/_build/
+/_pdf/
+/_bookdown_files/
+/EstadisticaEmpresarial_files/
+
+# Copias de seguridad
+BACKUP_*/
+BACKUP_*.tar*
+BACKUP_*.zip

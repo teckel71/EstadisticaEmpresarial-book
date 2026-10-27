@@ -840,7 +840,7 @@ d)  Interpreta económicamente el resultado: ¿es una compañía con incidencias
 
 ### Problema 8.2. Función de cuantía a partir del enunciado.
 
-*Arrakis Freight* despacha cada noche **cuatro** cargueros por rutas independientes. La probabilidad de que un carguero llegue con éxito (E) es $0{,}5$ (ruta con condiciones estables). Sea $\xi = $ *"número de cargueros que llegan con éxito esta noche"*.
+*Arrakis Freight* despacha cada noche **cuatro** cargueros por rutas independientes. La probabilidad de que un carguero llegue con éxito (E) es $0{,}5$ (ruta con condiciones estables). Sea $\xi =$ *"número de cargueros que llegan con éxito esta noche"*.
 
 Se pide:
 

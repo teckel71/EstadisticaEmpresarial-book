@@ -977,7 +977,7 @@ d)  Un directivo lee las dos cifras y dice: *"si tantos contenedores individuale
 
 ### Problema 11.9. Aproximación binomial → normal.
 
-En una campaña logística, *Corellian Freightworks* opera $n = 150$ rutas simultáneas. La probabilidad de que una ruta individual finalice con éxito es $p = 0{,}40$ (parámetro estimado sobre datos históricos en un corredor problemático). Sea $\eta = $ *"número de rutas exitosas"*.
+En una campaña logística, *Corellian Freightworks* opera $n = 150$ rutas simultáneas. La probabilidad de que una ruta individual finalice con éxito es $p = 0{,}40$ (parámetro estimado sobre datos históricos en un corredor problemático). Sea $\eta =$ *"número de rutas exitosas"*.
 
 Se pide:
 
@@ -1001,7 +1001,7 @@ e)  Interpreta el resultado para un periódico galáctico: *"la Alianza por el N
 
 ### Problema 11.11. Poisson → normal: servidor de la red.
 
-Un servidor de la red galáctica de *Enterprise Logistics* recibe peticiones a razón de $\lambda = 100$ peticiones por minuto (proceso de Poisson). Sea $\xi = $ *"número de peticiones en un minuto concreto"*.
+Un servidor de la red galáctica de *Enterprise Logistics* recibe peticiones a razón de $\lambda = 100$ peticiones por minuto (proceso de Poisson). Sea $\xi =$ *"número de peticiones en un minuto concreto"*.
 
 Se pide:
 
@@ -1014,7 +1014,7 @@ f)  Interpreta la última cifra en términos operativos.
 
 ### Problema 11.12. Motores SELENE: los cuatro caminos.
 
-El astillero SELENE somete a pruebas $n = 500$ motores prototípicos, cada uno con probabilidad $p = 0{,}04$ de fallar (independientes). Sea $\eta = $ *"número de motores que fallan"*.
+El astillero SELENE somete a pruebas $n = 500$ motores prototípicos, cada uno con probabilidad $p = 0{,}04$ de fallar (independientes). Sea $\eta =$ *"número de motores que fallan"*.
 
 Se pide:
 

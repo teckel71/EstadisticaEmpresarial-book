@@ -14,7 +14,10 @@
 #
 # Uso:
 #   Rscript render.R                 # Formato por defecto
-#   Rscript render.R bookdown::pdf_book
+#   Rscript render.R bookdown::pdf_book   # Versión PDF (en _pdf/)
+#
+# Lo normal es no llamarlo directamente, sino con source("Build.R"),
+# que genera la web y el PDF.
 # =====================================================================
 
 source("numerar_tablas_figuras.R")
@@ -48,6 +51,7 @@ config_files <- c(
 # Subcarpetas con assets (imágenes, datos, descargas, etc.).
 asset_dirs <- c(
   "figuras",
+  "pdf",          # filtro y portada de la versión PDF
   "images",
   "data",
   "download",
@@ -61,6 +65,11 @@ asset_dirs <- c(
 # proyecto).
 args <- commandArgs(trailingOnly = TRUE)
 formato <- if (length(args) >= 1) args[1] else NULL
+es_pdf  <- !is.null(formato) && grepl("pdf", formato)
+
+# El PDF se compila en una carpeta aparte (fuera de git). Build.R copia
+# después el PDF final a docs/ con un nombre legible.
+if (es_pdf) output_dir <- "_pdf"
 
 # --- 2. Limpiar y crear _build/ ---------------------------------------
 
@@ -117,6 +126,19 @@ for (f in rmds) {
                verbose = FALSE)
 }
 
+# Solo en el PDF: fórmulas en línea escritas como "$\xi = $" (con un
+# espacio antes del $ de cierre). En la web MathJax las acepta, pero pandoc
+# no las reconoce como fórmulas y en el PDF saldrían los dólares. Se
+# corrige en la copia de _build/; los .Rmd originales no se tocan.
+if (es_pdf) {
+  for (f in rmds) {
+    ruta <- file.path(build_dir, f)
+    txt  <- readLines(ruta, warn = FALSE, encoding = "UTF-8")
+    txt  <- gsub("(\\$\\\\[^$\n]*?=) +\\$", "\\1$", txt, perl = TRUE)
+    writeLines(txt, ruta, useBytes = TRUE)
+  }
+}
+
 cat(sprintf("[3/4] Procesados %d capítulos.\n", length(rmds)))
 
 # --- 5. Renderizar ----------------------------------------------------
@@ -142,6 +164,8 @@ output_dir_abs <- normalizePath(output_dir)
 render_libro <- function(build_dir, formato, output_dir_abs) {
   on.exit(setwd(.proyecto_dir), add = TRUE)
   setwd(build_dir)
+  # Conserva el .log de LaTeX en _build/ para poder diagnosticar errores.
+  if (!is.null(formato) && grepl("pdf", formato)) options(tinytex.clean = FALSE)
   bookdown::render_book(
     input         = ".",
     output_format = formato,
