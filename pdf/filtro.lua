@@ -177,7 +177,7 @@ end
 -- tabla no cabe a lo ancho, esas columnas pasan a ser de ancho fijo y su
 -- texto se reparte en varias lineas, en vez de reducir (o girar) la tabla
 -- entera hasta hacerla ilegible.
-local ANCHO_TEXTO_CM = 16      -- caja de texto: A4 menos los margenes
+local ANCHO_TEXTO_CM = 16      -- caja de texto (A4); otra edicion: -M ancho_texto_cm=...
 local CM_POR_CARACTER = 0.17   -- a cuerpo \small, aproximadamente
 
 local function largo_celda(c)
@@ -443,6 +443,18 @@ procesar = function(bl)
 end
 
 function Pandoc(doc)
+  local ancho = doc.meta.ancho_texto_cm
+  if ancho then ANCHO_TEXTO_CM = tonumber(pandoc.utils.stringify(ancho)) or ANCHO_TEXTO_CM end
   doc.blocks = procesar(doc.blocks)
+  -- Edicion de imprenta: paginas preliminares en numeros romanos y el
+  -- cuerpo del libro (desde el capitulo 1) en arabigos.
+  if doc.meta.edicion_imprenta then
+    for k, b in ipairs(doc.blocks) do
+      if b.t == 'Header' and b.level == 1 and not b.classes:includes('unnumbered') then
+        doc.blocks:insert(k, latex('\\mainmatter'))
+        break
+      end
+    end
+  end
   return doc
 end

@@ -175,11 +175,26 @@
 
 % --- Contraportada: el libro termina siempre en página par ----------------
 % Si la última página con contenido es impar, se añade una en blanco.
+% (\antesdelfinal: hueco para que otra edición añada, p. ej., un colofón)
+\providecommand{\antesdelfinal}{}
 \AtEndDocument{%
   \clearpage
+  \antesdelfinal
   \ifodd\ReadonlyShipoutCounter
     \thispagestyle{empty}\null\clearpage
   \fi}
+
+% --- Índice con los números de página correctos ------------------------------
+% El índice ocupa varias páginas y desplaza lo que viene detrás: hace falta
+% una pasada más de LaTeX para que sus números de página sean los buenos.
+% Este aviso ("Rerun to get...") hace que tinytex compile otra vez
+% mientras el índice siga cambiando.
+\usepackage{rerunfilecheck}
+\makeatletter
+\RerunFileCheck{\jobname.toc}%
+  {\if@filesw\ifx\tf@toc\@undefined\else\immediate\closeout\tf@toc\fi\fi}%
+  {Rerun to get table of contents right}
+\makeatother
 
 % --- La portada la pone pdf/portada.tex ---------------------------------
 \renewcommand{\maketitle}{}

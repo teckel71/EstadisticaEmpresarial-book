@@ -17,8 +17,13 @@
 # Para corregir erratas deprisa: generar_pdf <- FALSE (y recompilar el
 # PDF antes de publicar la versión definitiva).
 # ---------------------------------------------------------------------
-generar_web <- TRUE
-generar_pdf <- TRUE
+generar_web   <- TRUE
+generar_pdf   <- TRUE
+generar_bubok <- TRUE   # edición impresa (Bubok, 17 x 23,5): interior + cubierta
+
+# Papel de la edición impresa (para calcular el grosor del lomo):
+# "blanco80", "blanco90", "blanco120" o "ahuesado80".
+papel_bubok <- "blanco90"
 
 pdf_destino <- "docs/Estadistica-Empresarial.pdf"
 
@@ -83,8 +88,94 @@ build_pdf <- function(destino = pdf_destino) {
 
 
 # =====================================================================
+# Edición impresa (Bubok, 17 x 23,5 cm)
+# =====================================================================
+# Deja en imprenta/:
+#   - Estadistica-Empresarial-interior.pdf  (el interior, para subir a Bubok)
+#   - Estadistica-Empresarial-cubierta.pdf  (cubierta completa: solapas,
+#     contraportada, lomo y portada, con 5 mm de sangrado)
+#   - Estadistica-Empresarial-cubierta-guias.pdf (la misma, con las líneas
+#     de corte y plegado, solo para revisarla)
+# El lomo se calcula con el número de páginas del interior y el papel
+# elegido. Antes de subir la cubierta, conviene comprobar las medidas con
+# la calculadora de portada del panel de autor de Bubok (y, si difieren,
+# corregir pdf/bubok/cubierta/medidas.tex y compilar solo la cubierta con
+# build_cubierta()).
+build_bubok <- function(papel = papel_bubok) {
+  t0 <- Sys.time()
+  message("\n=== Generando la edición impresa (Bubok)... ===")
+  rscript <- file.path(R.home("bin"), "Rscript")
+  estado  <- system2(rscript,
+                     c("--no-save", "--no-restore", "render.R",
+                       "bookdown::pdf_book", "bubok"),
+                     stdout = "", stderr = "")
+  interior <- "_pdf_bubok/EstadisticaEmpresarial.pdf"
+  if (!identical(as.integer(estado), 0L) || !file.exists(interior)) {
+    warning("No se ha podido generar el interior de la edición impresa. ",
+            "Revisa _build/EstadisticaEmpresarial.log.", call. = FALSE)
+    return(invisible(FALSE))
+  }
+  if (!dir.exists("imprenta")) dir.create("imprenta")
+  file.copy(interior, "imprenta/Estadistica-Empresarial-interior.pdf",
+            overwrite = TRUE)
+
+  # Número de páginas, del .log de LaTeX
+  log <- readLines("_build/EstadisticaEmpresarial.log", warn = FALSE)
+  m   <- regmatches(log, regexpr("\\(([0-9]+) pages?", log))
+  paginas <- as.integer(gsub("[^0-9]", "", tail(m, 1)))
+  build_cubierta(paginas, papel)
+  min <- round(as.numeric(difftime(Sys.time(), t0, units = "mins")), 1)
+  message(sprintf("Edición impresa lista en imprenta/ (%d páginas, %s min).",
+                  paginas, min))
+  invisible(TRUE)
+}
+
+build_cubierta <- function(paginas = NULL, papel = papel_bubok,
+                           solapa_cm = 9, sangrado_cm = 0.5) {
+  dir_cub <- "pdf/bubok/cubierta"
+  if (!is.null(paginas)) {
+    # Grosor aproximado de cada hoja (2 páginas), en mm
+    grosor <- c(blanco80 = 0.100, blanco90 = 0.110,
+                blanco120 = 0.150, ahuesado80 = 0.115)[[papel]]
+    lomo_cm <- round(paginas / 2 * grosor / 10 + 0.05, 2)
+    writeLines(c(
+      "% Medidas de la cubierta (las escribe Build.R; se pueden corregir a mano",
+      "% con las que da la calculadora de portada de Bubok).",
+      sprintf("%% Interior: %d páginas, papel %s.", paginas, papel),
+      "\\newlength{\\anchotapa}\\setlength{\\anchotapa}{17cm}",
+      "\\newlength{\\altotapa}\\setlength{\\altotapa}{23.5cm}",
+      sprintf("\\newlength{\\solapa}\\setlength{\\solapa}{%scm}", solapa_cm),
+      sprintf("\\newlength{\\lomo}\\setlength{\\lomo}{%scm}", lomo_cm),
+      sprintf("\\newlength{\\sangrado}\\setlength{\\sangrado}{%scm}", sangrado_cm)),
+      file.path(dir_cub, "medidas.tex"), useBytes = TRUE)
+    message(sprintf("Lomo: %s cm (%d páginas en papel %s).", lomo_cm, paginas, papel))
+  }
+  # Se compila en una carpeta temporal (dos veces: con y sin guías)
+  tmp <- file.path(tempdir(), "cubierta")
+  unlink(tmp, recursive = TRUE); dir.create(tmp)
+  file.copy(list.files(dir_cub, full.names = TRUE), tmp, overwrite = TRUE)
+  if (!dir.exists("imprenta")) dir.create("imprenta")
+  for (guias in c(FALSE, TRUE)) {
+    if (guias) file.create(file.path(tmp, "guias.flag"))
+    viejo <- setwd(tmp)
+    ok <- try(tinytex::xelatex("cubierta.tex"), silent = TRUE)
+    setwd(viejo)
+    if (inherits(ok, "try-error")) {
+      warning("No se ha podido compilar la cubierta: ", ok, call. = FALSE)
+      return(invisible(FALSE))
+    }
+    destino <- if (guias) "imprenta/Estadistica-Empresarial-cubierta-guias.pdf"
+               else "imprenta/Estadistica-Empresarial-cubierta.pdf"
+    file.copy(file.path(tmp, "cubierta.pdf"), destino, overwrite = TRUE)
+  }
+  invisible(TRUE)
+}
+
+
+# =====================================================================
 # Ejecución
 # =====================================================================
 if (generar_web) build_book()
 if (generar_pdf) build_pdf()
+if (generar_bubok) build_bubok()
 message("\nListo. Revisa el resultado y haz Commit + Push en GitHub Desktop.")

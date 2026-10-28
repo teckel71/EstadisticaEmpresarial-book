@@ -26,6 +26,8 @@ rsconnect/
 # Carpetas temporales de compilación (render.R las borra y recrea)
 /_build/
 /_pdf/
+/_pdf_bubok/
+/imprenta/
 /_bookdown_files/
 /EstadisticaEmpresarial_files/
 

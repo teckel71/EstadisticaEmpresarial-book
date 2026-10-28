@@ -15,6 +15,7 @@
 # Uso:
 #   Rscript render.R                 # Formato por defecto
 #   Rscript render.R bookdown::pdf_book   # Versión PDF (en _pdf/)
+#   Rscript render.R bookdown::pdf_book bubok   # Edición impresa (en _pdf_bubok/)
 #
 # Lo normal es no llamarlo directamente, sino con source("Build.R"),
 # que genera la web y el PDF.
@@ -67,9 +68,14 @@ args <- commandArgs(trailingOnly = TRUE)
 formato <- if (length(args) >= 1) args[1] else NULL
 es_pdf  <- !is.null(formato) && grepl("pdf", formato)
 
+# Edición (solo PDF): "a4" (la que se publica en la web, por defecto) o
+# "bubok" (edición impresa 17 x 23,5 cm, con páginas preliminares).
+edicion  <- if (length(args) >= 2) args[2] else "a4"
+es_bubok <- es_pdf && identical(edicion, "bubok")
+
 # El PDF se compila en una carpeta aparte (fuera de git). Build.R copia
 # después el PDF final a docs/ con un nombre legible.
-if (es_pdf) output_dir <- "_pdf"
+if (es_pdf) output_dir <- if (es_bubok) "_pdf_bubok" else "_pdf"
 
 # --- 2. Limpiar y crear _build/ ---------------------------------------
 
@@ -106,6 +112,23 @@ copiados_datos <- 0
 for (f in data_files) {
   file.copy(f, file.path(build_dir, f), overwrite = TRUE)
   copiados_datos <- copiados_datos + 1
+}
+
+# Edición impresa (Bubok): se ajusta la copia de _output.yml de _build/
+# (el original no se toca). Tamaño, márgenes, colofón...: pdf/bubok/formato.tex;
+# portadilla, portada y créditos: pdf/bubok/preliminares.tex.
+if (es_bubok) {
+  ruta_yml <- file.path(build_dir, "_output.yml")
+  yml <- yaml::read_yaml(ruta_yml)
+  pb  <- yml[["bookdown::pdf_book"]]
+  pb$includes$in_header   <- c("preamble.tex", "pdf/bubok/formato.tex")
+  pb$includes$before_body <- "pdf/bubok/preliminares.tex"
+  pa <- unlist(pb$pandoc_args)
+  pa[pa == "fontsize=11pt"] <- "fontsize=10pt"
+  pb$pandoc_args <- c(pa, "-M", "ancho_texto_cm=12.9",
+                          "-M", "edicion_imprenta=true")
+  yml[["bookdown::pdf_book"]] <- pb
+  yaml::write_yaml(yml, ruta_yml)
 }
 
 cat(sprintf("[2/4] Copiados %d archivos de config, %d carpetas de assets y %d ficheros de datos.\n",
