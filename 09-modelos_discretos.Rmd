@@ -508,7 +508,7 @@ Recuperemos el ejemplo de la variable `IIG` (averías graves acumuladas). La Poi
 
 La figura \@ref(fig:fig-poisson-bn-iig) compara las tres cosas: la distribución empírica de `IIG`, el ajuste Poisson (deficiente) y el ajuste binomial negativa (bastante mejor).
 
-```{r fig-poisson-bn-iig, fig.cap="Distribución empírica del número de averías graves acumuladas (`IIG`) por las 48 naves de la flota galáctica, comparada con dos ajustes teóricos. La Poisson (rojo) infraestima gravemente la cola larga; la binomial negativa (verde), calibrada para reproducir la sobredispersión observada, se ajusta bastante mejor.", fig.height=3.8}
+```{r fig-poisson-bn-iig, fig.cap="Distribución empírica del número de averías graves acumuladas (`IIG`) por las 48 naves de la flota galáctica, comparada con dos ajustes teóricos. La Poisson (barras rojas, las más claras) infraestima gravemente la cola larga; la binomial negativa (barras verdes, de tono intermedio), calibrada para reproducir la sobredispersión observada, se ajusta bastante mejor.", fig.height=3.8}
 mu_iig  <- mean(astilleros$IIG)
 var_iig <- var(astilleros$IIG)
 
@@ -532,7 +532,9 @@ df_ajuste <- tibble(
 
 ggplot(df_ajuste, aes(x = x, y = prob, fill = modelo)) +
   geom_col(position = position_dodge(width = 0.75), width = 0.7) +
-  scale_fill_manual(values = c(pal_libro[1], pal_libro[2], pal_libro[4])) +
+  # Tres brillos bien separados (oscuro, claro, intermedio): se distinguen
+  # también impresos en blanco y negro.
+  scale_fill_manual(values = c("#1E4A66", "#E3A5A1", "#6A8E7F")) +
   scale_x_continuous(breaks = seq(0, 35, 5)) +
   labs(x = "IIG: nº averías graves acumuladas",
        y = "Probabilidad / frecuencia relativa", fill = NULL) +
@@ -692,7 +694,7 @@ tribble(
 
 La figura \@ref(fig:fig-sim-cuatro) simula 5.000 realizaciones de cada uno de los cuatro modelos "de conteo" más importantes del capítulo, aplicados a los escenarios que hemos ido presentando, y compara el histograma empírico con las probabilidades teóricas. La coincidencia es —como debe— casi perfecta.
 
-```{r fig-sim-cuatro, echo=TRUE, fig.cap="Simulación de 5.000 realizaciones de cada uno de los cuatro modelos discretos principales del capítulo. La línea roja muestra la probabilidad teórica; las barras azules, la frecuencia relativa observada. La Ley de los Grandes Números en pleno funcionamiento.", fig.height=5.5, out.width="90%"}
+```{r fig-sim-cuatro, echo=TRUE, fig.cap="Simulación de 5.000 realizaciones de cada uno de los cuatro modelos discretos principales del capítulo. La línea roja con puntos muestra la probabilidad teórica; las barras azules (claras), la frecuencia relativa observada. La Ley de los Grandes Números en pleno funcionamiento.", fig.height=5.5, out.width="90%"}
 set.seed(9)
 N <- 5000
 
@@ -726,11 +728,11 @@ teor <- bind_rows(
 
 ggplot(sim_all, aes(x = x)) +
   geom_bar(aes(y = after_stat(prop), group = 1),
-           fill = pal_apoyo, alpha = 0.85, width = 0.7) +
+           fill = pal_apoyo, alpha = 0.4, width = 0.7) +
   geom_point(data = teor, aes(x = x, y = p),
              color = pal_acento, size = 2) +
   geom_line(data = teor, aes(x = x, y = p, group = 1),
-            color = pal_acento, linewidth = 0.6) +
+            color = pal_acento, linewidth = 0.8) +
   facet_wrap(~ modelo, scales = "free", ncol = 2) +
   labs(x = expression(xi), y = "Probabilidad / frecuencia relativa") +
   theme_libro()

@@ -350,7 +350,7 @@ ggplot(df_box, aes(x = grupo, y = salario, fill = grupo)) +
 :::
 
 
-El violín añade al box-plot una lectura de forma: la plantilla muestra una silueta claramente asimétrica —el cuerpo es ancho en torno a los 15 y adelgaza hacia arriba— que un simple box-plot no haría igual de evidente. Al incorporar a la CEO, la silueta apenas cambia; el punto rojo aislado sigue haciendo el trabajo de alerta.
+El violín añade al box-plot una lectura de forma: la plantilla muestra una silueta claramente asimétrica —el cuerpo es ancho en torno a los 15 y adelgaza hacia arriba— que un simple box-plot no haría igual de evidente. Al incorporar a la CEO, la silueta apenas cambia; el punto aislado (en rojo) sigue haciendo el trabajo de alerta.
 
 En términos didácticos, box-plot y violín son complementarios: el primero sigue siendo insustituible para detectar *outliers* de un vistazo; el segundo aporta información sobre la **forma** que anticipa lo que veremos en las medidas de asimetría y curtosis. En la práctica profesional, cuando el tamaño muestral lo permite —y en 60 casos ya lo permite—, muchos analistas prefieren directamente el violín.
 
@@ -629,11 +629,12 @@ df_lorenz$grupo <- factor(df_lorenz$grupo,
                           levels = c("Plantilla (N = 60)",
                                      "Plantilla + CEO (N = 61)"))
 
-ggplot(df_lorenz, aes(x = p, y = L, color = grupo)) +
+ggplot(df_lorenz, aes(x = p, y = L, color = grupo, linetype = grupo)) +
   geom_abline(intercept = 0, slope = 1,
               linetype = "dashed", color = "#94a3b8") +
   geom_line(linewidth = 1.1) +
   scale_color_manual(values = c("#5B9BD5", "#ED7D31")) +
+  scale_linetype_manual(values = c("solid", "22")) +
   scale_x_continuous(labels = scales::percent_format(accuracy = 1),
                      breaks = seq(0, 1, 0.2)) +
   scale_y_continuous(labels = scales::percent_format(accuracy = 1),
@@ -643,7 +644,8 @@ ggplot(df_lorenz, aes(x = p, y = L, color = grupo)) +
        subtitle = "La diagonal es la equidistribución; cuanto más se aleja la curva de ella, mayor la concentración",
        x        = "% acumulado de empleados (ordenados de menor a mayor salario)",
        y        = "% acumulado de la masa salarial",
-       color    = NULL) +
+       color    = NULL, linetype = NULL) +
+  guides(color = guide_legend(override.aes = list(linewidth = 0.8))) +
   theme_minimal(base_size = 11) +
   theme(legend.position = "bottom",
         panel.grid.minor = element_blank(),
@@ -658,7 +660,7 @@ ggplot(df_lorenz, aes(x = p, y = L, color = grupo)) +
 :::
 
 
-En *Hyperdrive Express* sin la CEO (curva azul), el 50 % de la plantilla con menores salarios acumula solo el **36,2 %** de la masa salarial, y el 10 % con salarios más altos concentra el 17,0 %. La curva se separa moderadamente de la diagonal: la plantilla es desigual, pero razonablemente equilibrada. Al incorporar a la CEO (curva naranja), la curva se hunde: ahora el 50 % con menores salarios acumula solo el **33,0 %** del total, mientras que el 10 % con salarios más altos concentra el **22,1 %**. Un solo caso extremo desplaza sensiblemente la concentración.
+En *Hyperdrive Express* sin la CEO (curva azul, continua), el 50 % de la plantilla con menores salarios acumula solo el **36,2 %** de la masa salarial, y el 10 % con salarios más altos concentra el 17,0 %. La curva se separa moderadamente de la diagonal: la plantilla es desigual, pero razonablemente equilibrada. Al incorporar a la CEO (curva naranja, discontinua), la curva se hunde: ahora el 50 % con menores salarios acumula solo el **33,0 %** del total, mientras que el 10 % con salarios más altos concentra el **22,1 %**. Un solo caso extremo desplaza sensiblemente la concentración.
 
 El área comprendida entre la diagonal y la curva de Lorenz mide, gráficamente, cuánta desigualdad hay. Corrado Gini propuso en 1912 una medida sintética de esa área, el **índice de Gini**:
 

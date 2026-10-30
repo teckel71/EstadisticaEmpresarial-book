@@ -190,13 +190,17 @@ df_arrakis <- tibble(
 ) |>
   pivot_longer(-Anio, names_to = "Serie", values_to = "Indice")
 
-ggplot(df_arrakis, aes(Anio, Indice, color = Serie)) +
+ggplot(df_arrakis, aes(Anio, Indice, color = Serie, shape = Serie,
+                       linetype = Serie)) +
   geom_line(linewidth = 0.9) +
   geom_point(size = 2.4) +
   scale_color_manual(values = c(pal_libro[1], pal_libro[3], pal_alerta)) +
+  scale_shape_manual(values = c(16, 17, 15)) +
+  scale_linetype_manual(values = c("solid", "22", "solid")) +
   scale_x_continuous(breaks = 2210:2213) +
   scale_y_continuous(breaks = seq(100, 350, by = 50)) +
-  labs(x = NULL, y = "Índice (base 2210 = 100)", color = NULL) +
+  labs(x = NULL, y = "Índice (base 2210 = 100)",
+       color = NULL, shape = NULL, linetype = NULL) +
   theme_libro()
 ```
 
@@ -672,14 +676,20 @@ df_defla <- tibble(
 ) |>
   pivot_longer(-Anio, names_to = "Serie", values_to = "Millones")
 
-ggplot(df_defla, aes(Anio, Millones, color = Serie)) +
+ggplot(df_defla, aes(Anio, Millones, color = Serie, shape = Serie,
+                     linetype = Serie)) +
   geom_line(linewidth = 0.9) +
   geom_point(size = 2.4) +
   scale_color_manual(values = c(pal_libro[1], pal_alerta),
                      labels = c("Nominal", "Real (base 2210)")) +
+  scale_shape_manual(values = c(16, 17),
+                     labels = c("Nominal", "Real (base 2210)")) +
+  scale_linetype_manual(values = c("solid", "22"),
+                        labels = c("Nominal", "Real (base 2210)")) +
   scale_x_continuous(breaks = 2209:2214) +
   scale_y_continuous(labels = label_number(big.mark = ".", decimal.mark = ",")) +
-  labs(x = NULL, y = "Millones de PAVOs", color = NULL) +
+  labs(x = NULL, y = "Millones de PAVOs",
+       color = NULL, shape = NULL, linetype = NULL) +
   theme_libro()
 ```
 

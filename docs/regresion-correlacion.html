@@ -684,10 +684,10 @@ R^{2} \;=\; \dfrac{S_{xy}^{\,2}}{S_x^{\,2}\cdot S_y^{\,2}} \;=\;
 <span class="header-section-number">5.3.2</span> Los residuos como diagnóstico.<a class="anchor" aria-label="anchor" href="#residuos-diagnostico"><i class="fas fa-link"></i></a>
 </h3>
 <p>El <span class="math inline">\(R^{2}\)</span> resume la calidad del ajuste en un único número, pero los <strong>residuos</strong> son los que dicen <em>dónde</em> falla el modelo. Si están repartidos al azar alrededor del cero, sin patrón visible, la regresión ha hecho su trabajo. Si en cambio se agrupan sistemáticamente por encima o por debajo de la línea del cero para ciertos valores de <span class="math inline">\(X\)</span> o para ciertos subgrupos de la muestra, la nube está pidiendo un modelo mejor.</p>
-<p>En el caso de la flota, un gráfico de <strong>residuos frente a valores ajustados</strong>, coloreado por astillero, revela con toda claridad la fuente del <span class="math inline">\(R^{2}\)</span> modesto:</p>
+<p>En el caso de la flota, un gráfico de <strong>residuos frente a valores ajustados</strong>, con un color y un símbolo para cada astillero, revela con toda claridad la fuente del <span class="math inline">\(R^{2}\)</span> modesto:</p>
 <div class="inline-figure"><img src="EstadisticaEmpresarial_files/figure-html/astilleros-residuos-1.png" alt="" width="100%" style="display: block; margin: auto;"></div>
 <div style="text-align: center;">
-<p><span id="fig:astilleros-residuos"></span><strong>Figura 5.5.</strong> Residuos frente a valores ajustados en la flota, por astillero. La estructura del color muestra que la antigüedad, por sí sola, no capta la segmentación por constructor.</p>
+<p><span id="fig:astilleros-residuos"></span><strong>Figura 5.5.</strong> Residuos frente a valores ajustados en la flota, por astillero. La estructura de colores y símbolos muestra que la antigüedad, por sí sola, no capta la segmentación por constructor.</p>
 </div>
 <p>La lectura es inequívoca. Los residuos <strong>no</strong> están mezclados al azar: KORRIGAN aparece sistemáticamente por encima del cero (sus cargueros son consistentemente más pesados de lo que la antigüedad sola predice), ARCTURUS ocupa la banda inferior (más ligeros de lo esperado) y SELENE se sitúa en la zona intermedia. La antigüedad, tomada aislada, mezcla tres poblaciones que se comportan diferente. <strong>El diagnóstico de residuos ha detectado con precisión qué le falta al modelo</strong>, y sugiere la corrección natural: incluir la identidad del astillero como segunda variable explicativa. Volveremos a esta idea al final del capítulo, en la sección de regresión múltiple.</p>
 </div>
@@ -1910,7 +1910,7 @@ R^{2}_{\text{aj}} \;=\; 1 \;-\; (1 - R^{2})\cdot \dfrac{N-1}{N-p-1},
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>Estadística Empresarial</strong>" was written by Miguel Ángel Tarancón Morán. It was last built on 2026-10-28.</p>
+    <p>"<strong>Estadística Empresarial</strong>" was written by Miguel Ángel Tarancón Morán. It was last built on 2026-10-30.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

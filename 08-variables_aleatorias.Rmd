@@ -137,8 +137,8 @@ Ilustrémoslo. Tomemos la variable `FLOTA` de las 300 empresas de la base `inter
 ```{r fig-frecuentismo-flota, fig.cap="Distribución empírica del número de cargueros por empresa en `interestelar_300`. Bajo el enfoque frecuentista, este histograma es una aproximación a la distribución de probabilidad de la variable aleatoria 'flota de una empresa cualquiera'.", out.width="80%"}
 ggplot(interestelar, aes(x = FLOTA)) +
   geom_histogram(aes(y = after_stat(density)),
-                 binwidth = 4, fill = col_disc, colour = "white", alpha = 0.85) +
-  geom_density(colour = col_cont, linewidth = 1) +
+                 binwidth = 4, fill = col_disc, colour = "white", alpha = 0.4) +
+  geom_density(colour = col_cont, linewidth = 1.2) +
   labs(x = "Número de cargueros (FLOTA)",
        y = "Densidad / frecuencia relativa") +
   theme_minimal(base_size = 12)

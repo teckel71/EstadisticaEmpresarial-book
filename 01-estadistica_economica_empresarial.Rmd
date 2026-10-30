@@ -436,11 +436,14 @@ g_barras <- ggplot(df_dep, aes(departamento, n_i)) +
   theme_libro() +
   theme(axis.text.x = element_text(angle = 25, hjust = 1, size = 8))
 
-g_sectores <- ggplot(frec_departamento,
+# Gama de un solo tono, de oscuro (departamento más frecuente) a claro:
+# en blanco y negro cada sector conserva un gris distinto y ordenado.
+g_sectores <- ggplot(df_dep,
                      aes(x = "", y = f_i, fill = departamento)) +
   geom_col(width = 1, color = "white") +
   coord_polar(theta = "y") +
-  scale_fill_manual(values = pal_libro, name = NULL) +
+  scale_fill_manual(values = colorRampPalette(c("#1e293b", "#e2e8f0"))(
+                      nlevels(df_dep$departamento)), name = NULL) +
   labs(title = "Departamento", subtitle = "Frecuencias relativas") +
   theme_void() +
   theme(

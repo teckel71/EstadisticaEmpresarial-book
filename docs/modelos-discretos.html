@@ -517,7 +517,7 @@ P(\xi = 2) = 0{,}6 \cdot 0{,}4^{2} = 0{,}0960.
 <p>La figura <a href="modelos-discretos.html#fig:fig-poisson-bn-iig">9.5</a> compara las tres cosas: la distribución empírica de <code>IIG</code>, el ajuste Poisson (deficiente) y el ajuste binomial negativa (bastante mejor).</p>
 <div class="inline-figure"><img src="EstadisticaEmpresarial_files/figure-html/fig-poisson-bn-iig-1.png" alt="" width="85%" style="display: block; margin: auto;"></div>
 <div style="text-align: center;">
-<p><span id="fig:fig-poisson-bn-iig"></span><strong>Figura 9.5.</strong> Distribución empírica del número de averías graves acumuladas (<code>IIG</code>) por las 48 naves de la flota galáctica, comparada con dos ajustes teóricos. La Poisson (rojo) infraestima gravemente la cola larga; la binomial negativa (verde), calibrada para reproducir la sobredispersión observada, se ajusta bastante mejor.</p>
+<p><span id="fig:fig-poisson-bn-iig"></span><strong>Figura 9.5.</strong> Distribución empírica del número de averías graves acumuladas (<code>IIG</code>) por las 48 naves de la flota galáctica, comparada con dos ajustes teóricos. La Poisson (barras rojas, las más claras) infraestima gravemente la cola larga; la binomial negativa (barras verdes, de tono intermedio), calibrada para reproducir la sobredispersión observada, se ajusta bastante mejor.</p>
 </div>
 <p>Este uso moderno de la BN —como Poisson “flexible” que admite sobredispersión— es el que aparece cuando un banco modela el número anual de reclamaciones por cliente, cuando una aseguradora modela el número de siniestros por póliza, o cuando un ecommerce modela el número de compras por usuario. Su versatilidad la ha convertido en una herramienta habitual de la caja de herramientas del analista económico.</p>
 </div>
@@ -836,17 +836,17 @@ Hipergeométrica
 <span></span>
 <span><span class="fu">ggplot</span><span class="op">(</span><span class="va">sim_all</span>, <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">geom_bar</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>y <span class="op">=</span> <span class="fu">after_stat</span><span class="op">(</span><span class="va">prop</span><span class="op">)</span>, group <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>,</span>
-<span>           fill <span class="op">=</span> <span class="va">pal_apoyo</span>, alpha <span class="op">=</span> <span class="fl">0.85</span>, width <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span> <span class="op">+</span></span>
+<span>           fill <span class="op">=</span> <span class="va">pal_apoyo</span>, alpha <span class="op">=</span> <span class="fl">0.4</span>, width <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">geom_point</span><span class="op">(</span>data <span class="op">=</span> <span class="va">teor</span>, <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">p</span><span class="op">)</span>,</span>
 <span>             color <span class="op">=</span> <span class="va">pal_acento</span>, size <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">geom_line</span><span class="op">(</span>data <span class="op">=</span> <span class="va">teor</span>, <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">p</span>, group <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>,</span>
-<span>            color <span class="op">=</span> <span class="va">pal_acento</span>, linewidth <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span> <span class="op">+</span></span>
+<span>            color <span class="op">=</span> <span class="va">pal_acento</span>, linewidth <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">facet_wrap</span><span class="op">(</span><span class="op">~</span> <span class="va">modelo</span>, scales <span class="op">=</span> <span class="st">"free"</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">labs</span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html">expression</a></span><span class="op">(</span><span class="va">xi</span><span class="op">)</span>, y <span class="op">=</span> <span class="st">"Probabilidad / frecuencia relativa"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">theme_libro</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <div class="inline-figure"><img src="EstadisticaEmpresarial_files/figure-html/fig-sim-cuatro-1.png" alt="" width="90%" style="display: block; margin: auto;"></div>
 <div style="text-align: center;">
-<p><span id="fig:fig-sim-cuatro"></span><strong>Figura 9.7.</strong> Simulación de 5.000 realizaciones de cada uno de los cuatro modelos discretos principales del capítulo. La línea roja muestra la probabilidad teórica; las barras azules, la frecuencia relativa observada. La Ley de los Grandes Números en pleno funcionamiento.</p>
+<p><span id="fig:fig-sim-cuatro"></span><strong>Figura 9.7.</strong> Simulación de 5.000 realizaciones de cada uno de los cuatro modelos discretos principales del capítulo. La línea roja con puntos muestra la probabilidad teórica; las barras azules (claras), la frecuencia relativa observada. La Ley de los Grandes Números en pleno funcionamiento.</p>
 </div>
 <p>Este ejercicio es más que decorativo: es la manera en que un analista moderno verifica que ha identificado el modelo correcto (los histogramas empíricos deben parecerse a las probabilidades teóricas) y es también la puerta a la <strong>simulación de Monte Carlo</strong>, que en el capítulo anterior mencionamos como herramienta para estimar cualquier probabilidad, por complicada que sea, sin fórmulas cerradas. Con estas siete funciones y un ordenador, el analista tiene ya casi todo lo necesario para modelar procesos aleatorios discretos en el ámbito empresarial.</p>
 </div>
@@ -1892,7 +1892,7 @@ B(n; p) \;\xrightarrow[n \text{ grande}]{}\; N\!\left(n p,\; \sqrt{n p q}\right)
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>Estadística Empresarial</strong>" was written by Miguel Ángel Tarancón Morán. It was last built on 2026-10-28.</p>
+    <p>"<strong>Estadística Empresarial</strong>" was written by Miguel Ángel Tarancón Morán. It was last built on 2026-10-30.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

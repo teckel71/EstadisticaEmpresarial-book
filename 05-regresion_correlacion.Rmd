@@ -341,17 +341,18 @@ Podemos comprobar visualmente el ajuste sobre la nube de puntos original (los $4
 
 ```{r astilleros-scatter-reg, fig.width=6.5, fig.height=4, fig.cap="Diagrama de dispersión de la flota y recta ajustada por mínimos cuadrados."}
 ggplot(astilleros, aes(ANTIG, TONELAJE)) +
-  geom_point(aes(color = ASTILLERO), size = 2.2, alpha = 0.9) +
+  geom_point(aes(color = ASTILLERO, shape = ASTILLERO), size = 2.2, alpha = 0.9) +
   geom_abline(intercept = a_hat, slope = b_hat,
               color = "#0f172a", linewidth = 0.7) +
   scale_color_manual(values = c(KORRIGAN = "#334155",
                                 SELENE   = "#64748b",
                                 ARCTURUS = "#94a3b8")) +
+  scale_shape_manual(values = c(KORRIGAN = 16, SELENE = 17, ARCTURUS = 15)) +
   labs(title    = "Recta de regresión sobre la flota R-Stars",
        subtitle = expression(hat(y)[i] == 628.21 + 11.61 %.% x[i]),
        x        = "Antigüedad (años)",
        y        = "Tonelaje (miles de toneladas)",
-       color    = "Astillero") +
+       color    = "Astillero", shape = "Astillero") +
   theme_libro()
 ```
 
@@ -553,25 +554,26 @@ Un $R^{2}$ moderado no es sinónimo de "regresión mala": es sinónimo de "conoc
 
 El $R^{2}$ resume la calidad del ajuste en un único número, pero los **residuos** son los que dicen *dónde* falla el modelo. Si están repartidos al azar alrededor del cero, sin patrón visible, la regresión ha hecho su trabajo. Si en cambio se agrupan sistemáticamente por encima o por debajo de la línea del cero para ciertos valores de $X$ o para ciertos subgrupos de la muestra, la nube está pidiendo un modelo mejor.
 
-En el caso de la flota, un gráfico de **residuos frente a valores ajustados**, coloreado por astillero, revela con toda claridad la fuente del $R^{2}$ modesto:
+En el caso de la flota, un gráfico de **residuos frente a valores ajustados**, con un color y un símbolo para cada astillero, revela con toda claridad la fuente del $R^{2}$ modesto:
 
-```{r astilleros-residuos, fig.width=6.5, fig.height=4, fig.cap="Residuos frente a valores ajustados en la flota, por astillero. La estructura del color muestra que la antigüedad, por sí sola, no capta la segmentación por constructor."}
+```{r astilleros-residuos, fig.width=6.5, fig.height=4, fig.cap="Residuos frente a valores ajustados en la flota, por astillero. La estructura de colores y símbolos muestra que la antigüedad, por sí sola, no capta la segmentación por constructor."}
 astilleros <- astilleros %>%
   mutate(y_hat  = a_hat + b_hat * ANTIG,
          resid  = TONELAJE - y_hat)
 
-ggplot(astilleros, aes(y_hat, resid, color = ASTILLERO)) +
+ggplot(astilleros, aes(y_hat, resid, color = ASTILLERO, shape = ASTILLERO)) +
   geom_hline(yintercept = 0, color = "#94a3b8",
              linewidth = 0.4, linetype = "dashed") +
   geom_point(size = 2.2, alpha = 0.9) +
   scale_color_manual(values = c(KORRIGAN = "#334155",
                                 SELENE   = "#64748b",
                                 ARCTURUS = "#b45309")) +
+  scale_shape_manual(values = c(KORRIGAN = 16, SELENE = 17, ARCTURUS = 15)) +
   labs(title    = "Residuos frente a valores ajustados en la flota",
        subtitle = "Los tres astilleros ocupan bandas de residuos distintas: hay estructura sin capturar.",
        x        = "Tonelaje ajustado (miles de t)",
        y        = "Residuo (miles de t)",
-       color    = "Astillero") +
+       color    = "Astillero", shape = "Astillero") +
   theme_libro()
 ```
 

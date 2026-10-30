@@ -603,7 +603,7 @@ df_nodes <- tibble(
              "N(n\u00b7p; \u221a(n\u00b7p))"),
   x      = c(0, 2, 4, 4),
   y      = c(0, 1, -0.6, 1.6),
-  color  = c(pal_apoyo, pal_libro[3], pal_acento, pal_acento)
+  color  = c(pal_apoyo, "#A87A1E", pal_acento, pal_acento)  # dorado oscuro: legible también en gris
 )
 
 df_edges <- tibble(

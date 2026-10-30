@@ -19,6 +19,16 @@ libremente esta obra, siempre que:
 Para usos que excedan estos términos (uso comercial, traducciones,
 adaptaciones, etc.), contacte con el autor en <miguelangel.tarancon@uclm.es>.
 
+## Nombres de ficción, personajes y marcas {- #aviso-nombres}
+
+El universo R-Stars, y todas las compañías, personas, datos y situaciones que aparecen en las obras que lo componen (*Estadística Empresarial*, *R-Stars: La Guía*, *R-Stars: El Universo*, *R-Stars Lite* y sus materiales asociados), son ficticios.
+
+Algunos nombres de planetas, compañías y personajes están inspirados en sagas y obras de ciencia ficción del cine, la televisión y la literatura. Se utilizan exclusivamente como homenaje, con una finalidad creativa y didáctica, y no para identificar ni comercializar productos o servicios. Estas obras no tienen relación alguna con los titulares de esas sagas, ni cuentan con su patrocinio, autorización o respaldo. Todos los derechos sobre las obras y marcas originales pertenecen a sus respectivos titulares.
+
+Los nombres de programas, productos y empresas reales que se citan (por ejemplo, R, RStudio, Microsoft Excel, Oracle o Bloomberg) son marcas de sus respectivos titulares. Se mencionan únicamente para identificarlos, con fines pedagógicos y de acuerdo con las prácticas leales, sin que ello implique relación, patrocinio ni respaldo por su parte.
+
+Si es usted titular de algún derecho y considera que alguna mención no es adecuada, puede escribir al autor (<miguelangel.tarancon@uclm.es>), que la revisará con la mayor diligencia.
+
 ## Cita sugerida {-}
 
 > Tarancón Morán, M. Á. (2026). *Estadística Empresarial*.
