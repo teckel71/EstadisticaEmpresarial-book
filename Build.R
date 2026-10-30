@@ -17,9 +17,9 @@
 # Para corregir erratas deprisa: generar_pdf <- FALSE (y recompilar el
 # PDF antes de publicar la versión definitiva).
 # ---------------------------------------------------------------------
-generar_web   <- TRUE
-generar_pdf   <- TRUE
-generar_bubok <- TRUE   # edición impresa (Bubok, 17 x 23,5): interior + cubierta
+generar_web   <- FALSE
+generar_pdf   <- FALSE
+generar_bubok <- TRUE    # edición impresa (Bubok, 17 x 23,5): interior + cubierta
 
 # Papel de la edición impresa (para calcular el grosor del lomo):
 # "blanco80", "blanco90", "blanco120" o "ahuesado80".
@@ -92,6 +92,8 @@ build_pdf <- function(destino = pdf_destino) {
 # =====================================================================
 # Deja en imprenta/:
 #   - Estadistica-Empresarial-interior.pdf  (el interior, para subir a Bubok)
+#   - Estadistica-Empresarial-interior-ByN.pdf (el mismo en escala de grises,
+#     para ver cómo quedaría impreso en blanco y negro; requiere Ghostscript)
 #   - Estadistica-Empresarial-cubierta.pdf  (cubierta completa: solapas,
 #     contraportada, lomo y portada, con 5 mm de sangrado)
 #   - Estadistica-Empresarial-cubierta-guias.pdf (la misma, con las líneas
@@ -119,6 +121,9 @@ build_bubok <- function(papel = papel_bubok) {
   file.copy(interior, "imprenta/Estadistica-Empresarial-interior.pdf",
             overwrite = TRUE)
 
+  # Copia en escala de grises (para ver cómo quedaría en blanco y negro)
+  build_byn()
+
   # Número de páginas, del .log de LaTeX
   log <- readLines("_build/EstadisticaEmpresarial.log", warn = FALSE)
   m   <- regmatches(log, regexpr("\\(([0-9]+) pages?", log))
@@ -128,6 +133,43 @@ build_bubok <- function(papel = papel_bubok) {
   message(sprintf("Edición impresa lista en imprenta/ (%d páginas, %s min).",
                   paginas, min))
   invisible(TRUE)
+}
+
+# Copia en blanco y negro (escala de grises) del interior ya generado.
+# Se puede llamar sola, sin recompilar: build_byn()
+build_byn <- function(origen  = "imprenta/Estadistica-Empresarial-interior.pdf",
+                      destino = "imprenta/Estadistica-Empresarial-interior-ByN.pdf") {
+  gs <- buscar_ghostscript()
+  if (!nzchar(gs)) {
+    message("(No se encuentra Ghostscript: no se genera la copia en blanco y negro.)")
+    return(invisible(FALSE))
+  }
+  estado <- system2(gs, c("-q", "-dNOPAUSE", "-dBATCH", "-dSAFER",
+                          "-sDEVICE=pdfwrite",
+                          "-sColorConversionStrategy=Gray",
+                          "-dProcessColorModel=/DeviceGray",
+                          "-dCompatibilityLevel=1.5",
+                          paste0("-sOutputFile=", destino), origen))
+  if (identical(as.integer(estado), 0L) && file.exists(destino)) {
+    message("Copia en blanco y negro: ", normalizePath(destino))
+    invisible(TRUE)
+  } else {
+    warning("Ghostscript no ha podido generar la copia en blanco y negro.",
+            call. = FALSE)
+    invisible(FALSE)
+  }
+}
+
+# Ghostscript: R solo lo encuentra si está en el PATH, y el instalador de
+# Windows no lo añade. Se busca también en su carpeta habitual
+# (C:/Program Files/gs/gsX.YY.Z/bin) y se usa la versión más reciente.
+buscar_ghostscript <- function() {
+  gs <- tools::find_gs_cmd()
+  if (nzchar(gs)) return(gs)
+  candidatos <- Sys.glob(c("C:/Program Files/gs/gs*/bin/gswin64c.exe",
+                           "C:/Program Files (x86)/gs/gs*/bin/gswin32c.exe"))
+  if (length(candidatos) == 0) return("")
+  tail(sort(candidatos), 1)
 }
 
 build_cubierta <- function(paginas = NULL, papel = papel_bubok,
