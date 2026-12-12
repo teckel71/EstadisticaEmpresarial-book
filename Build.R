@@ -17,8 +17,8 @@
 # Para corregir erratas deprisa: generar_pdf <- FALSE (y recompilar el
 # PDF antes de publicar la versión definitiva).
 # ---------------------------------------------------------------------
-generar_web   <- TRUE
-generar_pdf   <- TRUE
+generar_web   <- FALSE
+generar_pdf   <- FALSE
 generar_bubok <- TRUE    # edición impresa (Bubok, 17 x 23,5): interior + cubierta
 
 # Papel de la edición impresa (para calcular el grosor del lomo):
